@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GM Eletrônicos — Catálogo e pedidos pelo WhatsApp</title>
+<meta name="description" content="Smartwatches em Palhoça — escolha o modelo e peça pelo WhatsApp. Monte seu pedido e envie pelo WhatsApp.">
+<!-- GM: contato público via wa.me/message (número não exposto na ficha). Link wa.me/message pode não pré-preencher o texto em alguns aparelhos; por isso a página também oferece copiar o pedido. -->
+<style>
+:root{--bg:#0b0f1a;--card:#ffffff;--ink:#101828;--primary:#f5b301;--primary-ink:#1a1400;--accent:#f5b301;--hero:#0b0f1a;--muted:#5b6474;--chip:#eef1f6;--line:#00000014;--ok:#15803d;--err:#b91c1c;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:92px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:8px;top:8px}
+header.hero{background:var(--hero);color:#fff;padding:26px 18px 22px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{background:var(--primary);color:var(--primary-ink);font-weight:900;font-size:24px;letter-spacing:.5px;padding:10px 14px;border-radius:14px;line-height:1}
+.logo-name{font-size:26px;font-weight:900;line-height:1.05}
+.logo-sub{font-size:12px;letter-spacing:3px;opacity:.85;font-weight:700}
+.badge{display:inline-block;margin-top:16px;background:#ffffff22;border:1px solid #ffffff44;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1px}
+.tagline{font-size:18px;margin:12px 0 6px;max-width:34em}
+.hero-meta{opacity:.9;font-size:14px;margin:4px 0}
+.hero-meta a{color:#fff;font-weight:700}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.perks li{background:#ffffff1c;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+main{padding:18px 0 8px}
+h2{font-size:21px;margin:26px 0 10px}
+.search{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-size:16px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px #0000000d}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.thumb{flex:0 0 56px;width:56px;height:56px;border-radius:14px;background:var(--chip);color:var(--primary);display:grid;place-items:center}
+.thumb svg{width:30px;height:30px}
+.card h3{margin:0;font-size:17px;line-height:1.25}
+.cat{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--primary)}
+.tag{display:inline-block;background:var(--chip);color:var(--ink);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.desc{margin:0;color:var(--muted);font-size:14px}
+.price{font-weight:800;font-size:15px}
+.price small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+label{font-size:13px;font-weight:700;display:block;margin-top:6px}
+select,input[type=text],input[type=tel],textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:var(--card);color:var(--ink);margin-top:4px;font-family:inherit}
+textarea{resize:vertical;min-height:44px}
+.btn{background:var(--primary);color:var(--primary-ink);border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;min-height:48px;width:100%}
+.btn:active{transform:scale(.99)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px #0000000d}
+.cart-item{border-bottom:1px solid var(--line);padding:14px 0}
+.cart-item:last-child{border-bottom:0}
+.cart-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cart-head b{font-size:15px}
+.cart-var{color:var(--muted);font-size:13px}
+.qty{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:999px;padding:2px}
+.qty button{width:40px;height:40px;border:0;background:var(--chip);border-radius:50%;font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
+.qty output{min-width:28px;text-align:center;font-weight:800}
+.remove{background:none;border:0;color:var(--err);font-weight:700;cursor:pointer;padding:8px;min-height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+fieldset{border:2px solid var(--line);border-radius:12px;margin:14px 0 0;padding:12px 14px}
+legend{font-weight:800;font-size:14px;padding:0 6px}
+.radio{display:flex;gap:10px;align-items:center;padding:10px 4px;font-size:16px;font-weight:600;cursor:pointer}
+.radio input{width:22px;height:22px;accent-color:var(--primary)}
+.err{color:var(--err);font-size:13px;font-weight:700;margin:4px 0 0;display:none}
+[aria-invalid="true"]{border-color:var(--err)!important}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+.steps{display:grid;gap:10px;padding:0;list-style:none;margin:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps b{color:var(--primary)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+footer{color:var(--muted);font-size:13px;padding:28px 0 10px;text-align:center}
+footer a{color:var(--ink);font-weight:700}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--hero);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -4px 20px #0003}
+.cartbar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.cartbar .btn{width:auto;flex:0 0 auto;padding:13px 22px}
+.cartbar b{font-size:16px}.cartbar small{display:block;opacity:.85}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogo">Pular para o catálogo</a>
+<header class="hero"><div class="wrap">
+<div class="logo"><div class="logo-mark" aria-hidden="true">GM</div>
+<div><div class="logo-name">GM Eletrônicos</div><div class="logo-sub">SMARTWATCHES</div></div></div>
+<span class="badge">GM SMARTWATCHES • PALHOÇA</span>
+<p class="tagline">Smartwatches em Palhoça — escolha o modelo e peça pelo WhatsApp</p>
+<p class="hero-meta">📍 City Office — R. Najla Carone Guedert, 1080, Sl 603, Palhoça/SC</p>
+<p class="hero-meta">Instagram: <a href="https://www.instagram.com/g.meletronicos/" target="_blank" rel="noopener">@g.meletronicos</a> · WhatsApp: WhatsApp da loja</p>
+<ul class="perks"><li>Modelos para treino e dia a dia</li><li>Pulseiras e acessórios</li><li>Pedido direto no WhatsApp</li></ul>
+</div></header>
+
+<main class="wrap">
+<section id="catalogo" aria-labelledby="h-catalogo">
+<h2 id="h-catalogo">Catálogo</h2>
+<label for="busca">Buscar produto ou serviço</label>
+<input class="search" id="busca" type="search" placeholder="Ex.: Redmi, tela, pulseira…" autocomplete="off">
+<div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+<p class="hint" id="resultado" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="sem-resultado" hidden>Nenhum item encontrado. Tente outra busca ou chame a loja no WhatsApp.</div>
+<p class="hint">Preços e disponibilidade são confirmados pela loja no WhatsApp antes de fechar — sem surpresa.</p>
+</section>
+
+<section aria-labelledby="h-como"><h2 id="h-como">Como funciona</h2>
+<ol class="steps">
+<li><b>1.</b> Escolha os itens, a variação e a quantidade.</li>
+<li><b>2.</b> Preencha seus dados e como quer receber (entrega ou retirada).</li>
+<li><b>3.</b> Toque em “Enviar pedido” — ele abre completo no WhatsApp da loja, que confirma preço, disponibilidade e prazo.</li>
+</ol></section>
+
+<section id="carrinho" aria-labelledby="h-carrinho"><h2 id="h-carrinho">Seu pedido</h2>
+<div class="panel">
+<div id="cart-list"></div>
+<div class="empty" id="cart-empty">Seu pedido está vazio. Adicione itens do catálogo acima.</div>
+<p class="row"><span>Itens:</span><b id="cart-count">0</b></p>
+<p class="hint">Valor final confirmado pela loja no WhatsApp (preço sob consulta).</p>
+</div></section>
+
+<section aria-labelledby="h-checkout"><h2 id="h-checkout">Seus dados</h2>
+<form class="panel" id="checkout" novalidate>
+<label for="nome">Nome completo *</label>
+<input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="err-nome">
+<p class="err" id="err-nome">Informe seu nome.</p>
+
+<label for="whats">Seu WhatsApp (com DDD) *</label>
+<input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(48) 99999-9999" required aria-describedby="err-whats">
+<p class="err" id="err-whats">Informe um WhatsApp válido com DDD.</p>
+
+<fieldset><legend>Como quer receber? *</legend>
+<label class="radio"><input type="radio" name="recebimento" value="Entrega" checked> Entrega</label>
+<label class="radio"><input type="radio" name="recebimento" value="Retirada na loja"> Retirada na loja</label>
+</fieldset>
+
+<div id="bloco-endereco">
+<label for="endereco">Endereço de entrega *</label>
+<input type="text" id="endereco" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade" aria-describedby="err-endereco">
+<p class="err" id="err-endereco">Informe o endereço para entrega.</p>
+<label for="referencia">Ponto de referência</label>
+<input type="text" id="referencia" name="referencia" placeholder="Ex.: perto do mercado, portão azul…">
+</div>
+
+<label for="pagamento">Forma de pagamento *</label>
+<select id="pagamento" name="pagamento" required aria-describedby="err-pagamento">
+<option value="">Selecione…</option>
+<option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option>
+<option>Dinheiro</option><option>A combinar com a loja</option>
+</select>
+<p class="err" id="err-pagamento">Selecione a forma de pagamento.</p>
+
+<label for="obs-geral">Observação do pedido</label>
+<textarea id="obs-geral" name="obs-geral" placeholder="Algo que a loja precisa saber?"></textarea>
+
+<p class="err" id="err-carrinho" role="alert">Adicione pelo menos um item ao pedido.</p>
+<button class="btn" type="submit" style="margin-top:16px">Enviar pedido pelo WhatsApp</button>
+<button class="btn btn-ghost" type="button" id="copiar" style="margin-top:10px">Copiar texto do pedido</button>
+<p class="hint">Seus dados ficam salvos neste aparelho para o próximo pedido. Nada é enviado até você confirmar no WhatsApp.</p>
+</form></section>
+
+<section aria-labelledby="h-faq"><h2 id="h-faq">Dúvidas frequentes</h2>
+<details><summary>Por que o preço é “sob consulta”?</summary><p>Modelo, memória/cor e disponibilidade mudam rápido. A loja confirma o valor exato no WhatsApp antes de você fechar — você só confirma se estiver de acordo.</p></details>
+<details><summary>Vocês entregam?</summary><p>Escolha “Entrega” no pedido e informe o endereço; a loja confirma região, taxa e prazo no WhatsApp. Também dá para retirar na loja: City Office — R. Najla Carone Guedert, 1080, Sl 603, Palhoça/SC.</p></details>
+<details><summary>Como pago?</summary><p>Pix, cartão ou dinheiro, conforme combinado com a loja no WhatsApp. Não pague antes de a loja confirmar seu pedido.</p></details>
+</section>
+</main>
+
+<footer class="wrap">
+<p><b>GM Eletrônicos</b> · City Office — R. Najla Carone Guedert, 1080, Sl 603, Palhoça/SC<br>
+Instagram <a href="https://www.instagram.com/g.meletronicos/" target="_blank" rel="noopener">@g.meletronicos</a> · WhatsApp WhatsApp da loja</p>
+<p>Catálogo online — preços, modelos e disponibilidade confirmados pela loja no WhatsApp.</p>
+</footer>
+
+<div class="cartbar"><div class="cartbar-in">
+<div><b id="bar-count">0 itens</b><small>preço confirmado pela loja</small></div>
+<button class="btn" type="button" id="ir-carrinho">Ver pedido</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const STORE={name:"GM Eletrônicos",slug:"gm",wa:"https://wa.me/message/GCZ6VTJCICIIN1"};
+const PRODUCTS=[{"name": "Smartwatch Linha Premium AMOLED", "cat": "Smartwatches", "desc": "Tela AMOLED, chamadas Bluetooth e monitoramento de saúde. Consulte modelos disponíveis.", "vars": ["Caixa 42 mm — Preto", "Caixa 46 mm — Preto", "Caixa 46 mm — Prata"], "icon": "watch", "tag": "Destaque"}, {"name": "Smartwatch Linha Esporte", "cat": "Smartwatches", "desc": "Modos esportivos, frequência cardíaca e resistência à água (conforme modelo).", "vars": ["Preto", "Azul", "Verde"], "icon": "watch", "tag": ""}, {"name": "Smartwatch Linha Essencial", "cat": "Smartwatches", "desc": "Notificações, passos, sono e bateria de longa duração para o uso diário.", "vars": ["Preto", "Rosa", "Branco"], "icon": "watch", "tag": ""}, {"name": "Smartwatch Tela Curva", "cat": "Smartwatches", "desc": "Design curvo, tela ampla e pulseira confortável. Consulte cores.", "vars": ["Preto", "Prata", "Dourado"], "icon": "watch", "tag": ""}, {"name": "Smartwatch Ultra / Caixa Grande", "cat": "Smartwatches", "desc": "Caixa maior, tela de alto brilho e construção reforçada (conforme modelo).", "vars": ["Preto", "Titânio", "Laranja"], "icon": "watch", "tag": ""}, {"name": "Smartwatch para Corrida", "cat": "Esporte", "desc": "GPS e métricas de corrida conforme modelo — confirme as funções na loja.", "vars": ["Preto", "Cinza", "Azul"], "icon": "activity", "tag": ""}, {"name": "Smartwatch para Treino", "cat": "Esporte", "desc": "Acompanhamento de treinos, calorias e frequência cardíaca.", "vars": ["Preto", "Vermelho", "Azul"], "icon": "activity", "tag": ""}, {"name": "Pulseira de Silicone", "cat": "Pulseiras", "desc": "Pulseira de reposição/troca de estilo. Informe o modelo do seu relógio na observação.", "vars": ["Preta", "Branca", "Azul", "Rosa", "Verde"], "icon": "strap", "tag": ""}, {"name": "Pulseira Esportiva Perfurada", "cat": "Pulseiras", "desc": "Leve e respirável para treino. Informe modelo e tamanho na observação.", "vars": ["Preta", "Cinza", "Laranja"], "icon": "strap", "tag": ""}, {"name": "Pulseira Metálica", "cat": "Pulseiras", "desc": "Visual premium em metal. Confirme compatibilidade com seu modelo.", "vars": ["Prata", "Preta", "Dourada"], "icon": "strap", "tag": ""}, {"name": "Película Protetora p/ Smartwatch", "cat": "Acessórios", "desc": "Proteção para a tela. Informe o modelo exato na observação.", "vars": ["Transparente"], "icon": "shield", "tag": ""}, {"name": "Carregador / Cabo p/ Smartwatch", "cat": "Acessórios", "desc": "Carregador compatível — confirme o modelo do relógio antes de fechar.", "vars": ["Magnético", "USB"], "icon": "plug", "tag": ""}, {"name": "Case Protetora p/ Smartwatch", "cat": "Acessórios", "desc": "Capa de proteção para a caixa do relógio, conforme modelo.", "vars": ["Preta", "Transparente"], "icon": "shield", "tag": ""}];
+const ICONS={"phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><line x1=\"11\" y1=\"18\" x2=\"13\" y2=\"18\"/></svg>", "watch": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"6\" width=\"10\" height=\"12\" rx=\"3\"/><path d=\"M10 6V3h4v3M10 21v-3h4v3\"/><path d=\"M12 10v2l1.5 1\"/></svg>", "activity": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l2-6 4 12 2-6h6\"/></svg>", "strap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v4M12 18v4M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/></svg>", "shield": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", "plug": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5\"/></svg>", "audio": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"7\" rx=\"1\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"7\" rx=\"1\"/></svg>", "tool": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z\"/></svg>"};
+const $=s=>document.querySelector(s);
+const KEY="pedido-"+STORE.slug;
+let cart=[],catAtiva="Todos",busca="";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");cart=Array.isArray(s.cart)?s.cart:[];const d=s.dados||{};
+["nome","whats","endereco","referencia","pagamento"].forEach(id=>{if(d[id])document.getElementById(id).value=d[id]});
+if(d.recebimento){const r=document.querySelector('input[name=recebimento][value="'+d.recebimento+'"]');if(r)r.checked=true;}
+if(d.obs)$("#obs-geral").value=d.obs;}catch(e){}
+function salvar(){const dados={nome:$("#nome").value,whats:$("#whats").value,endereco:$("#endereco").value,referencia:$("#referencia").value,pagamento:$("#pagamento").value,recebimento:document.querySelector('input[name=recebimento]:checked').value,obs:$("#obs-geral").value};
+try{localStorage.setItem(KEY,JSON.stringify({cart:cart,dados:dados}))}catch(e){}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function renderChips(){const cats=["Todos",...new Set(PRODUCTS.map(p=>p.cat))];
+$("#chips").innerHTML=cats.map(c=>'<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(c===catAtiva)+'">'+c+"</button>").join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catAtiva=b.dataset.cat;renderChips();renderGrid()})}
+function renderGrid(){const list=PRODUCTS.map((p,i)=>({p,i})).filter(({p})=>(catAtiva==="Todos"||p.cat===catAtiva)&&(!busca||norm(p.name+" "+p.cat+" "+p.desc).includes(norm(busca))));
+$("#grid").innerHTML=list.map(({p,i})=>'<article class="card"><div class="card-top"><div class="thumb">'+ICONS[p.icon]+'</div><div><span class="cat">'+p.cat+"</span>"+(p.tag?'<span class="tag">'+p.tag+"</span>":"")+"<h3>"+p.name+"</h3></div></div>"+
+'<p class="desc">'+p.desc+'</p><p class="price">Preço sob consulta<small>confirmado pela loja no WhatsApp</small></p>'+
+'<label for="var-'+i+'">Variação</label><select id="var-'+i+'">'+p.vars.map(v=>"<option>"+v+"</option>").join("")+"</select>"+
+'<button type="button" class="btn" data-add="'+i+'" aria-label="Adicionar '+p.name+' ao pedido">Adicionar ao pedido</button></article>').join("");
+$("#sem-resultado").hidden=list.length>0;
+$("#resultado").textContent=list.length+" item(ns)"+(catAtiva!=="Todos"?" em "+catAtiva:"")+(busca?' para "'+busca+'"':"");
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const i=+b.dataset.add,v=document.getElementById("var-"+i).value;
+const ex=cart.find(c=>c.i===i&&c.v===v);if(ex)ex.q++;else cart.push({i:i,v:v,q:1,obs:""});
+salvar();renderCart();toast(PRODUCTS[i].name+" adicionado ✓")})}
+function renderCart(){const total=cart.reduce((a,c)=>a+c.q,0);
+$("#cart-count").textContent=total;$("#bar-count").textContent=total+(total===1?" item":" itens");
+$("#cart-empty").hidden=cart.length>0;
+$("#cart-list").innerHTML=cart.map((c,idx)=>{const p=PRODUCTS[c.i];return '<div class="cart-item"><div class="cart-head"><div><b>'+p.name+'</b><div class="cart-var">'+c.v+'</div></div>'+
+'<button type="button" class="remove" data-remove="'+idx+'" aria-label="Remover '+p.name+'">Remover</button></div>'+
+'<div class="row"><span class="qty"><button type="button" data-dec="'+idx+'" aria-label="Diminuir quantidade de '+p.name+'">−</button><output aria-label="Quantidade">'+c.q+'</output><button type="button" data-inc="'+idx+'" aria-label="Aumentar quantidade de '+p.name+'">+</button></span>'+
+'<span class="cart-var">preço sob consulta</span></div>'+
+'<label for="obs-'+idx+'">Observação deste item</label><textarea id="obs-'+idx+'" data-obs="'+idx+'" placeholder="Ex.: modelo exato, cor, defeito…">'+esc(c.obs||"")+"</textarea></div>"}).join("");
+document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].q++;salvar();renderCart()});
+document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.dec];c.q--;if(c.q<1)cart.splice(+b.dataset.dec,1);salvar();renderCart()});
+document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);salvar();renderCart()});
+document.querySelectorAll("[data-obs]").forEach(t=>t.oninput=()=>{cart[+t.dataset.obs].obs=t.value;salvar()})}
+function toggleEndereco(){const entrega=document.querySelector('input[name=recebimento]:checked').value==="Entrega";
+$("#bloco-endereco").style.display=entrega?"":"none";salvar()}
+document.querySelectorAll('input[name=recebimento]').forEach(r=>r.onchange=toggleEndereco);
+["nome","whats","endereco","referencia","pagamento","obs-geral"].forEach(id=>document.getElementById(id).addEventListener("input",salvar));
+$("#busca").addEventListener("input",e=>{busca=e.target.value.trim();renderGrid()});
+$("#ir-carrinho").onclick=()=>document.getElementById("carrinho").scrollIntoView({behavior:"smooth"});
+function erro(id,show){const el=document.getElementById(id);el.setAttribute("aria-invalid",show?"true":"false");
+const e=document.getElementById("err-"+id);if(e)e.style.display=show?"block":"none";return !show}
+function validar(){let ok=true,primeiro=null;const marca=(id,cond)=>{const v=erro(id,!cond);if(!v){ok=false;if(!primeiro)primeiro=document.getElementById(id)}};
+marca("nome",$("#nome").value.trim().length>=2);
+const dig=$("#whats").value.replace(/\D/g,"");marca("whats",dig.length===10||dig.length===11||((dig.length===12||dig.length===13)&&dig.startsWith("55")));
+const entrega=document.querySelector('input[name=recebimento]:checked').value==="Entrega";
+marca("endereco",!entrega||$("#endereco").value.trim().length>=8);
+marca("pagamento",!!$("#pagamento").value);
+const semItens=cart.length===0;$("#err-carrinho").style.display=semItens?"block":"none";if(semItens)ok=false;
+if(primeiro)primeiro.focus();else if(semItens)document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
+return ok}
+function textoPedido(){const entrega=document.querySelector('input[name=recebimento]:checked').value;
+let t="Olá, "+STORE.name+"! Quero fazer um pedido pelo site:\n\n";
+cart.forEach((c,n)=>{const p=PRODUCTS[c.i];t+=(n+1)+". "+p.name+" ("+c.v+") — qtd. "+c.q+"\n";if(c.obs)t+="   Obs.: "+c.obs+"\n"});
+t+="\nNome: "+$("#nome").value.trim()+"\nWhatsApp: "+$("#whats").value.trim()+"\nRecebimento: "+entrega+"\n";
+if(entrega==="Entrega"){t+="Endereço: "+$("#endereco").value.trim()+"\n";if($("#referencia").value.trim())t+="Referência: "+$("#referencia").value.trim()+"\n"}
+t+="Pagamento: "+$("#pagamento").value+"\n";
+if($("#obs-geral").value.trim())t+="Observação: "+$("#obs-geral").value.trim()+"\n";
+t+="\nPode confirmar preço, disponibilidade e prazo? Obrigado!";return t}
+$("#checkout").addEventListener("submit",e=>{e.preventDefault();if(!validar()){toast("Confira os campos destacados");return}
+salvar();const url=STORE.wa+(STORE.wa.includes("?")?"&":"?")+"text="+encodeURIComponent(textoPedido());
+window.open(url,"_blank","noopener");toast("Abrindo o WhatsApp da loja…")});
+$("#copiar").onclick=async()=>{if(!validar()){toast("Confira os campos destacados");return}
+try{await navigator.clipboard.writeText(textoPedido());toast("Pedido copiado ✓")}catch(e){toast("Não foi possível copiar neste aparelho")}};
+renderChips();renderGrid();renderCart();toggleEndereco();
+</script>
+</body>
+</html>

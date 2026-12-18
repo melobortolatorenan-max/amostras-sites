@@ -1,0 +1,264 @@
+<!doctype html>
+<!-- Prévia local para aprovação — não publicada. Fonte: nicho-terceiro.md (18/12/2026). WhatsApp divulgado na descrição da ficha. Entrega não confirmada publicamente — modo sujeito à confirmação da loja. Preços não localizados publicamente: nenhum preço inventado. -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filhos de 4 Patas — Pedidos e agendamento</title>
+<meta name="description" content="Banho e tosa • ração • acessórios — São José. Monte seu pedido e envie pelo WhatsApp.">
+<style>
+:root{--c1:#14532d;--c2:#16a34a;--acc:#fda4af;--acct:#500724;--soft:#eaf7ee;--ink:#1c1917;--mut:#6b6560;--line:#e7e2dc;--err:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#faf8f6;color:var(--ink);padding-bottom:84px}
+header{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:26px 18px 20px;position:relative;overflow:hidden}
+header::after{content:"🐾 🐾 🐾";position:absolute;right:-6px;bottom:2px;font-size:44px;opacity:.14;letter-spacing:14px;pointer-events:none}
+.wrap{max-width:720px;margin:auto;padding:0 14px}
+.logo{display:flex;gap:12px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:18px;background:var(--acc);display:grid;place-items:center;font-size:30px;flex:none}
+h1{margin:0;font-size:27px;line-height:1.1}.tag{opacity:.9;margin:3px 0 0;font-size:14px}
+.hero{font-size:16px;line-height:1.45;margin:16px 0 12px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#ffffff26;border:1px solid #ffffff40;padding:6px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.info{font-size:13px;opacity:.92;margin-top:12px;line-height:1.6}.info a{color:#fff;font-weight:700}
+main{padding-top:16px}h2{font-size:19px;margin:22px 0 10px}
+.busca{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;background:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.cat.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:7px}
+.card .ic{font-size:30px}.card h3{margin:0;font-size:16.5px}.card p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.45;flex:1}
+.preco{font-size:12.5px;font-weight:700;color:var(--c2)}
+select,input,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;font-family:inherit}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 5px}
+button{font-family:inherit;cursor:pointer}
+.add{background:var(--acc);color:var(--acct);border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;width:100%}
+.add:active{transform:scale(.98)}
+.vazio{background:var(--soft);border:1.5px dashed var(--line);border-radius:16px;padding:20px;text-align:center;color:var(--mut)}
+.linha{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.linha-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.linha h3{margin:0;font-size:15.5px}.linha .catnome{font-size:12px;color:var(--mut)}
+.rm{background:none;border:0;color:var(--err);font-weight:700;font-size:13px;padding:4px}
+.linha-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.linha-grid .full{grid-column:1/-1}
+.qtd{display:flex;align-items:center;gap:4px}
+.qtd button{width:38px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:19px;font-weight:800}
+.qtd output{flex:1;text-align:center;font-weight:800;font-size:16px}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modo{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 6px;text-align:center;font-weight:700;font-size:13.5px;cursor:pointer}
+.modo input{position:absolute;opacity:0}.modo.on{border-color:var(--c1);background:var(--soft);color:var(--c1)}
+.duas{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:560px){.duas{grid-template-columns:1fr 1fr}}
+.erro{color:var(--err);font-size:12.5px;font-weight:600;min-height:0;margin-top:4px;display:none}
+.erro.show{display:block}[aria-invalid="true"]{border-color:var(--err)!important}
+.cta{width:100%;background:#22c55e;color:#052e12;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:900;margin-top:18px}
+.limpar{width:100%;background:none;border:0;color:var(--mut);font-weight:700;padding:12px;font-size:14px}
+.nota{font-size:12px;color:var(--mut);line-height:1.55;margin:14px 0 30px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.barra-in{max-width:720px;margin:auto;display:flex;gap:10px;align-items:center}
+.barra b{flex:1;font-size:14px}.barra button{background:var(--c1);color:#fff;border:0;border-radius:13px;padding:13px 18px;font-weight:800;font-size:15px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:#1c1917;color:#fff;padding:11px 17px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="wrap">
+ <div class="logo"><div class="avatar" aria-hidden="true">🐾</div>
+ <div><h1>Filhos de 4 Patas</h1><p class="tag">Banho e tosa • ração • acessórios</p></div></div>
+ <p class="hero">Ração, acessórios e banho e tosa pro seu filho de 4 patas, pedidos em poucos toques.</p>
+ <div class="chips"><span class="chip">🛁 Banho e tosa</span><span class="chip">🐶 Ração cão e filhote</span><span class="chip">🎾 Acessórios</span><span class="chip">💬 WhatsApp</span></div>
+ <p class="info">📍 R. Pedro André Hermes, 107 — São José/SC<br>💬 WhatsApp <a href="https://wa.me/5548984022847">(48) 98402-2847</a><br>📸 <a href="https://www.instagram.com/pet_filhosde4patas" target="_blank" rel="noopener">@pet_filhosde4patas</a></p>
+</div></header>
+<main class="wrap">
+ <h2>Catálogo</h2>
+ <input class="busca" id="busca" type="search" placeholder="🔎 Buscar produto ou serviço…" aria-label="Buscar no catálogo">
+ <nav class="cats" id="cats" aria-label="Categorias"></nav>
+ <section class="grid" id="grid" aria-live="polite"></section>
+ <p class="vazio" id="sem-resultado" hidden>Nada encontrado para essa busca. Tente outra palavra ou use o item “sob consulta”. 🐾</p>
+
+ <h2 id="carrinho-titulo">Seu pedido <span id="cart-count"></span></h2>
+ <section id="cart"></section>
+ <p class="vazio" id="cart-vazio">Seu pedido está vazio. Adicione itens do catálogo acima. 🛒</p>
+ <p class="erro" id="erro-carrinho">Adicione pelo menos um item ao pedido antes de enviar.</p>
+
+ <h2>Como você quer receber?</h2>
+ <div class="modos" role="radiogroup" aria-label="Forma de recebimento">
+  <label class="modo" data-modo="Entrega"><input type="radio" name="modo" value="Entrega">🚚<br>Entrega</label>
+  <label class="modo" data-modo="Retirada na loja"><input type="radio" name="modo" value="Retirada na loja">🏪<br>Retirada</label>
+  <label class="modo" data-modo="Agendamento"><input type="radio" name="modo" value="Agendamento">📅<br>Agendar</label>
+ </div>
+ <p class="erro" id="erro-modo">Escolha entrega, retirada ou agendamento.</p>
+ <div id="bloco-agenda" hidden>
+  <div class="duas">
+   <div><label for="f-data">Data preferida *</label><input id="f-data" type="date"><p class="erro" id="erro-data">Escolha uma data de hoje em diante.</p></div>
+   <div><label for="f-hora">Horário preferido *</label><input id="f-hora" type="time"><p class="erro" id="erro-hora">Informe o horário preferido.</p></div>
+  </div>
+ </div>
+ <div id="bloco-endereco">
+  <label for="f-endereco">Endereço (rua, número, bairro) <span id="end-obrig">*</span></label>
+  <input id="f-endereco" autocomplete="street-address" placeholder="Ex.: Rua das Flores, 123 — Centro">
+  <p class="erro" id="erro-endereco">Informe o endereço para entrega.</p>
+  <label for="f-referencia">Ponto de referência</label>
+  <input id="f-referencia" placeholder="Ex.: perto do mercado, portão azul">
+ </div>
+
+ <h2>Seus dados</h2>
+ <div class="duas">
+  <div><label for="f-nome">Nome completo *</label><input id="f-nome" autocomplete="name" placeholder="Seu nome"><p class="erro" id="erro-nome">Informe seu nome (mínimo 3 letras).</p></div>
+  <div><label for="f-whats">Seu WhatsApp (com DDD) *</label><input id="f-whats" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999"><p class="erro" id="erro-whats">Informe um WhatsApp válido com DDD (10 ou 11 dígitos).</p></div>
+ </div>
+ <label for="f-pagamento">Forma de pagamento *</label>
+ <select id="f-pagamento">
+  <option value="">Selecione…</option><option>Pix</option><option>Cartão na entrega/retirada</option>
+  <option>Dinheiro</option><option>A combinar com a loja</option>
+ </select>
+ <p class="erro" id="erro-pagamento">Selecione a forma de pagamento.</p>
+ <div id="bloco-troco" hidden><label for="f-troco">Troco para quanto?</label><input id="f-troco" inputmode="decimal" placeholder="Ex.: 100"></div>
+ <label for="f-obs">Observação geral do pedido</label>
+ <textarea id="f-obs" rows="3" placeholder="Algo mais que a loja precisa saber?"></textarea>
+
+ <button class="cta" id="enviar" type="button">Confirmar e enviar no WhatsApp 💬</button>
+ <button class="limpar" id="limpar" type="button">Limpar pedido e dados salvos</button>
+ <p class="nota">Prévia local para aprovação — ainda não publicada. Catálogo montado a partir dos produtos/serviços divulgados publicamente pela loja; preços, marcas, disponibilidade, entrega e horários são confirmados pela loja no WhatsApp antes de fechar. Seus dados e pedido ficam salvos só neste aparelho (localStorage), para você não redigitar.</p>
+</main>
+<div class="barra"><div class="barra-in"><b id="barra-txt">Pedido vazio</b><button id="barra-btn" type="button">Ver pedido</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const STORE={"slug": "filhos-de-4-patas", "name": "Filhos de 4 Patas", "phone": "5548984022847"};
+const ITEMS=[{"id": "i1", "cat": "Rações", "name": "Ração para cachorro", "desc": "Informe marca e peso na observação do item.", "icon": "🐶", "vars": ["Marca/peso a confirmar", "Saco pequeno", "Saco médio", "Saco grande"]}, {"id": "i2", "cat": "Rações", "name": "Ração para filhote", "desc": "Ração de filhote anunciada pela loja. Informe marca, peso e idade do pet.", "icon": "🐕", "vars": ["Marca/peso a confirmar", "Saco pequeno", "Saco médio"]}, {"id": "i3", "cat": "Banho e tosa", "name": "Banho e tosa", "desc": "Informe porte e pelagem; agende dia e horário no checkout.", "icon": "🛁", "vars": ["Porte pequeno", "Porte médio", "Porte grande", "Pelo longo"]}, {"id": "i4", "cat": "Banho e tosa", "name": "Banho", "desc": "Só banho, sem tosa. Informe porte do pet.", "icon": "🧼", "vars": ["Porte pequeno", "Porte médio", "Porte grande"]}, {"id": "i5", "cat": "Banho e tosa", "name": "Tosa", "desc": "Só tosa. Descreva o estilo desejado na observação.", "icon": "✂️", "vars": ["Porte pequeno", "Porte médio", "Porte grande"]}, {"id": "i6", "cat": "Acessórios", "name": "Acessórios pet", "desc": "Acessórios anunciados pela loja. Descreva o item na observação.", "icon": "🎾", "vars": ["Coleira/guia", "Brinquedo", "Caminha", "Outro acessório"]}, {"id": "i7", "cat": "Acessórios", "name": "Item sob consulta", "desc": "Não achou no catálogo? Descreva na observação e a loja confirma.", "icon": "🔎", "vars": ["Consultar disponibilidade"]}];
+const $=id=>document.getElementById(id);
+const CART_KEY="prospeccao-"+STORE.slug+"-cart-v1", DRAFT_KEY="prospeccao-"+STORE.slug+"-draft-v1";
+const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart=[]; try{cart=JSON.parse(localStorage.getItem(CART_KEY)||"[]")}catch(e){cart=[]}
+if(!Array.isArray(cart))cart=[];
+let catAtiva="Todos";
+const itemById=id=>ITEMS.find(i=>i.id===id);
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+
+function renderCats(){
+  const cats=["Todos",...new Set(ITEMS.map(i=>i.cat))];
+  $("cats").innerHTML=cats.map(c=>'<button type="button" class="cat'+(c===catAtiva?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+"</button>").join("");
+}
+function renderItems(){
+  const q=norm($("busca").value.trim());
+  const list=ITEMS.filter(i=>(catAtiva==="Todos"||i.cat===catAtiva)&&(!q||norm(i.cat+" "+i.name+" "+i.desc).includes(q)));
+  $("sem-resultado").hidden=list.length>0;
+  $("grid").innerHTML=list.map(i=>
+   '<article class="card"><div class="ic" aria-hidden="true">'+i.icon+'</div><h3>'+esc(i.name)+'</h3><p>'+esc(i.desc)+'</p>'+
+   '<span class="preco">Preço a confirmar com a loja</span>'+
+   '<label for="var-'+i.id+'">Variação</label><select id="var-'+i.id+'">'+i.vars.map(v=>"<option>"+esc(v)+"</option>").join("")+"</select>"+
+   '<button type="button" class="add" data-add="'+i.id+'">Adicionar ao pedido</button></article>').join("");
+}
+function renderCart(){
+  cart=cart.filter(l=>itemById(l.id));
+  const total=cart.reduce((s,l)=>s+l.qtd,0);
+  $("cart-count").textContent=total?"("+total+(total===1?" item":" itens")+")":"";
+  $("cart-vazio").hidden=cart.length>0;
+  $("barra-txt").textContent=total?total+(total===1?" item":" itens")+" • preço a confirmar":"Pedido vazio";
+  $("cart").innerHTML=cart.map((l,idx)=>{const i=itemById(l.id);return (
+   '<div class="linha"><div class="linha-top"><div><h3>'+i.icon+" "+esc(i.name)+'</h3><span class="catnome">'+esc(i.cat)+' • preço a confirmar</span></div>'+
+   '<button type="button" class="rm" data-rm="'+idx+'">Remover</button></div><div class="linha-grid">'+
+   '<div><label>Variação</label><select data-field="variacao" data-idx="'+idx+'">'+i.vars.map(v=>'<option'+(v===l.variacao?" selected":"")+">"+esc(v)+"</option>").join("")+"</select></div>"+
+   '<div><label>Quantidade</label><div class="qtd"><button type="button" data-qtd="-1" data-idx="'+idx+'" aria-label="Diminuir">−</button><output>'+l.qtd+'</output><button type="button" data-qtd="1" data-idx="'+idx+'" aria-label="Aumentar">+</button></div></div>'+
+   '<div><label>Nome do pet</label><input data-field="pet" data-idx="'+idx+'" value="'+esc(l.pet)+'" placeholder="Ex.: Thor (cão, porte M)"></div>'+
+   '<div><label>Observação do item</label><input data-field="obs" data-idx="'+idx+'" value="'+esc(l.obs)+'" placeholder="Marca, peso, alergia…"></div>'+
+   "</div></div>")}).join("");
+  saveCart();
+}
+function addToCart(id){
+  const i=itemById(id), variacao=$("var-"+id).value;
+  const line=cart.find(l=>l.id===id&&l.variacao===variacao);
+  if(line)line.qtd++; else cart.push({id,variacao,qtd:1,pet:"",obs:""});
+  renderCart(); toast(i.name+" adicionado ✓");
+}
+function modoAtual(){const r=document.querySelector('input[name="modo"]:checked');return r?r.value:""}
+function syncModo(){
+  const m=modoAtual();
+  document.querySelectorAll(".modo").forEach(el=>el.classList.toggle("on",el.dataset.modo===m));
+  $("bloco-agenda").hidden=m!=="Agendamento";
+  $("bloco-endereco").hidden=m==="Retirada na loja";
+  $("end-obrig").textContent=m==="Entrega"?"*":"(se for leva e traz)";
+  saveDraft();
+}
+function draft(){
+  return {nome:$("f-nome").value,whats:$("f-whats").value,endereco:$("f-endereco").value,referencia:$("f-referencia").value,
+   pagamento:$("f-pagamento").value,troco:$("f-troco").value,obs:$("f-obs").value,modo:modoAtual(),data:$("f-data").value,hora:$("f-hora").value};
+}
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft()))}catch(e){}}
+function restoreDraft(){
+  let d={}; try{d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}")}catch(e){}
+  const map={"f-nome":"nome","f-whats":"whats","f-endereco":"endereco","f-referencia":"referencia","f-pagamento":"pagamento","f-troco":"troco","f-obs":"obs","f-data":"data","f-hora":"hora"};
+  for(const id in map) if(d[map[id]]) $(id).value=d[map[id]];
+  if(d.modo){const r=document.querySelector('input[name="modo"][value="'+d.modo+'"]'); if(r)r.checked=true;}
+  $("bloco-troco").hidden=$("f-pagamento").value!=="Dinheiro";
+}
+function setErro(id,fieldId,bad){
+  $(id).classList.toggle("show",!!bad);
+  if(fieldId){const f=$(fieldId); f.setAttribute("aria-invalid",bad?"true":"false"); if(bad&&!setErro.first)setErro.first=f;}
+  return !bad;
+}
+function validar(){
+  setErro.first=null;
+  const d=draft(), digitos=d.whats.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");
+  let ok=true;
+  ok=setErro("erro-carrinho",null,cart.length===0)&&ok;
+  ok=setErro("erro-modo",null,!d.modo)&&ok;
+  ok=setErro("erro-nome","f-nome",d.nome.trim().length<3)&&ok;
+  ok=setErro("erro-whats","f-whats",!(digitos.length===10||digitos.length===11))&&ok;
+  ok=setErro("erro-endereco","f-endereco",d.modo==="Entrega"&&d.endereco.trim().length<8)&&ok;
+  const hoje=new Date(); hoje.setHours(0,0,0,0);
+  const dataOk=d.data&&new Date(d.data+"T12:00:00")>=hoje;
+  ok=setErro("erro-data","f-data",d.modo==="Agendamento"&&!dataOk)&&ok;
+  ok=setErro("erro-hora","f-hora",d.modo==="Agendamento"&&!d.hora)&&ok;
+  ok=setErro("erro-pagamento","f-pagamento",!d.pagamento)&&ok;
+  if(!ok&&setErro.first)setErro.first.focus({preventScroll:false});
+  if(!ok&&cart.length===0)$("carrinho-titulo").scrollIntoView({behavior:"smooth"});
+  return ok;
+}
+function montarMensagem(){
+  const d=draft(), L=[];
+  L.push("Olá, "+STORE.name+"! Quero fazer um pedido pelo site 🐾","", "*ITENS*");
+  cart.forEach((l,n)=>{const i=itemById(l.id);
+    L.push((n+1)+". "+l.qtd+"x "+i.name+" — "+l.variacao+" (preço a confirmar)");
+    if(l.pet.trim())L.push("   Pet: "+l.pet.trim());
+    if(l.obs.trim())L.push("   Obs.: "+l.obs.trim());});
+  L.push("","*ENTREGA / AGENDAMENTO*","Forma: "+d.modo);
+  if(d.modo==="Agendamento")L.push("Data preferida: "+d.data.split("-").reverse().join("/")+" às "+d.hora);
+  if(d.modo!=="Retirada na loja"&&d.endereco.trim())L.push("Endereço: "+d.endereco.trim());
+  if(d.modo!=="Retirada na loja"&&d.referencia.trim())L.push("Referência: "+d.referencia.trim());
+  L.push("","*MEUS DADOS*","Nome: "+d.nome.trim(),"WhatsApp: "+d.whats.trim(),
+         "Pagamento: "+d.pagamento+(d.pagamento==="Dinheiro"&&d.troco.trim()?" (troco para "+d.troco.trim()+")":""));
+  if(d.obs.trim())L.push("Observação geral: "+d.obs.trim());
+  L.push("","Pode confirmar itens, valores e horário? Obrigado(a)!");
+  return L.join("\n");
+}
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;catAtiva=b.dataset.cat;renderCats();renderItems()});
+$("busca").addEventListener("input",renderItems);
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)addToCart(b.dataset.add)});
+$("cart").addEventListener("click",e=>{
+  const rm=e.target.closest("[data-rm]"), q=e.target.closest("[data-qtd]");
+  if(rm){cart.splice(+rm.dataset.rm,1);renderCart();return}
+  if(q){const l=cart[+q.dataset.idx];l.qtd+=+q.dataset.qtd;if(l.qtd<1)cart.splice(+q.dataset.idx,1);renderCart()}
+});
+$("cart").addEventListener("input",e=>{const f=e.target.closest("[data-field]");if(!f)return;cart[+f.dataset.idx][f.dataset.field]=f.value;saveCart()});
+document.querySelectorAll('input[name="modo"]').forEach(r=>r.addEventListener("change",syncModo));
+["f-nome","f-whats","f-endereco","f-referencia","f-troco","f-obs","f-data","f-hora"].forEach(id=>$(id).addEventListener("input",saveDraft));
+$("f-pagamento").addEventListener("change",()=>{$("bloco-troco").hidden=$("f-pagamento").value!=="Dinheiro";saveDraft()});
+$("f-whats").addEventListener("blur",e=>{let v=e.target.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");
+  if(v.length===11)e.target.value="("+v.slice(0,2)+") "+v.slice(2,7)+"-"+v.slice(7);
+  else if(v.length===10)e.target.value="("+v.slice(0,2)+") "+v.slice(2,6)+"-"+v.slice(6); saveDraft()});
+$("barra-btn").addEventListener("click",()=>$("carrinho-titulo").scrollIntoView({behavior:"smooth"}));
+$("limpar").addEventListener("click",()=>{cart=[];try{localStorage.removeItem(CART_KEY);localStorage.removeItem(DRAFT_KEY)}catch(e){}
+  ["f-nome","f-whats","f-endereco","f-referencia","f-pagamento","f-troco","f-obs","f-data","f-hora"].forEach(id=>$(id).value="");
+  document.querySelectorAll('input[name="modo"]').forEach(r=>r.checked=false);renderCart();syncModo();toast("Pedido e dados limpos")});
+$("enviar").addEventListener("click",()=>{
+  if(!validar()){toast("Confira os campos destacados ⚠️");return}
+  saveDraft();
+  window.open("https://wa.me/"+STORE.phone+"?text="+encodeURIComponent(montarMensagem()),"_blank");
+});
+(function init(){
+  const hoje=new Date(); $("f-data").min=hoje.toISOString().slice(0,10);
+  renderCats(); renderItems(); restoreDraft(); renderCart(); syncModo();
+})();
+window.__loja={STORE,ITEMS,validar,montarMensagem,get cart(){return cart}};
+</script></body></html>

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07304a">
+<title>Direto do Mar — Pedidos</title>
+<meta name="description" content="Peixes e frutos do mar em Canasvieiras, Florianópolis. Monte seu pedido e envie pelo WhatsApp.">
+<!--
+  NOTA INTERNA (prévia local — NÃO publicar nem contatar sem aprovação):
+  - Telefone público da ficha nicho-peixaria.md; WhatsApp NÃO confirmado publicamente.
+    Confirmar se (48) 99934-3505 é WhatsApp comercial antes de usar o link wa.me.
+  - Preços não localizados em fonte pública: nenhum preço inventado ("a confirmar").
+  - Catálogo montado só com itens da ficha; itens genéricos marcados "a confirmar".
+-->
+<style>
+:root{--primary:#07304a;--accent:#0ea5e9;--accent2:#f59e0b;--bg:#eef6fb;--soft:#e0f2fe;
+--ink:#14202b;--muted:#5b6b7a;--card:#fff;--line:#dfe7ee;--err:#c2410c;--ok:#15803d;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:30;background:var(--primary);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.topbar b{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cartbtn{background:var(--accent2);color:#1a1205;border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.hero{background:linear-gradient(160deg,var(--primary),var(--accent));color:#fff;padding:34px 20px 26px;position:relative;overflow:hidden}
+.hero .wave{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:34px;opacity:.25}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,7vw,40px);line-height:1.1}
+.hero p{margin:0 0 14px;opacity:.93;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-size:13px;color:#fff;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+h2{font-size:21px;margin:26px 0 4px}h2:first-child{margin-top:6px}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.search{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;background:#fff}
+.search:focus{outline:2px solid var(--accent);border-color:transparent}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.catbtn{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.catbtn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px #0b2a3d0d}
+.card .head{display:flex;gap:12px;align-items:flex-start}
+.icon{font-size:34px;line-height:1;background:var(--soft);border-radius:14px;width:58px;height:58px;display:grid;place-items:center;flex:0 0 auto}
+.card h3{margin:0;font-size:17px}
+.badge{display:inline-block;background:var(--soft);color:var(--primary);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-top:4px}
+.desc{color:var(--muted);font-size:14px;margin:0;flex:1}
+.price{font-weight:800;color:var(--primary);font-size:15px}
+.price small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+select,input[type=text],input[type=tel],textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:46px;border:0;background:var(--soft);font-size:20px;font-weight:800;cursor:pointer;color:var(--primary)}
+.stepper output{flex:1;text-align:center;font-weight:800;font-size:16px}
+.addbtn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;width:100%}
+.addbtn:active{transform:scale(.99)}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px #0b2a3d0d}
+.cartitem{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cartitem:last-of-type{border-bottom:0}
+.cartitem .info{flex:1}.cartitem b{font-size:15px}
+.cartitem small{color:var(--muted);display:block}
+.mini{display:flex;align-items:center;gap:6px}
+.mini button{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:var(--soft);font-weight:800;cursor:pointer;color:var(--primary)}
+.remove{background:none;border:0;color:var(--err);font-weight:700;cursor:pointer;padding:4px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px 0}
+.field{margin-bottom:14px}
+.err{color:var(--err);font-size:13px;font-weight:600;margin-top:5px;display:none}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.field.invalid .err{display:block}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg label{flex:1;margin:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:12px;border-radius:11px;font-weight:800;cursor:pointer;color:var(--muted);font-size:15px}
+.seg input:checked+span{background:var(--primary);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--accent)}
+.storeaddr{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.cta{width:100%;background:#22c55e;color:#fff;border:0;border-radius:14px;padding:17px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px #22c55e55}
+.cta:active{transform:scale(.99)}
+.note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--primary);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.floatcart{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;max-width:728px;margin:0 auto;background:var(--primary);color:#fff;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:900;cursor:pointer;display:none;box-shadow:0 10px 28px #0004}
+.floatcart.show{display:block}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar"><b>Direto do Mar</b><button class="cartbtn" id="topCart" type="button">🛒 Carrinho (<span id="cartCount">0</span>)</button></div>
+
+<header class="hero">
+  <h1>Direto do Mar</h1>
+  <p>Peixes e frutos do mar em Canasvieiras, Florianópolis</p>
+  <div class="chips">
+    <span class="chip">📍 R. Des. Maurílio Coimbra, 573 — Canasvieiras, Florianópolis/SC</span>
+    <a class="chip" href="tel:+5548999343505">📞 (48) 99934-3505</a>
+    
+    <a class="chip" href="https://www.instagram.com/diretodomar_canas/" target="_blank" rel="noopener">Instagram @diretodomar_canas</a>
+    <span class="chip">Canasvieiras • Florianópolis</span>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" d="M0,32 C240,60 480,0 720,28 C960,56 1200,4 1440,32 L1440,60 L0,60 Z"/></svg>
+</header>
+
+<main>
+  <section aria-labelledby="titulo-catalogo">
+    <h2 id="titulo-catalogo">Catálogo</h2>
+    <p class="lead">Escolha o item, o peso/quantidade e anote qualquer observação. O valor é confirmado pela loja no fechamento do pedido — sem surpresa.</p>
+    <input class="search" id="search" type="search" placeholder="🔎 Buscar: camarão, ostra, peixe…" aria-label="Buscar no catálogo" autocomplete="off">
+    <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="noResults" hidden>Nenhum item encontrado para essa busca. Tente outra palavra ou limpe a busca.</div>
+  </section>
+
+  <section aria-labelledby="titulo-carrinho" id="carrinho">
+    <h2 id="titulo-carrinho">Seu carrinho</h2>
+    <p class="lead">Confira os itens. Você pode ajustar a quantidade ou remover antes de enviar.</p>
+    <div class="panel">
+      <div id="cartList"></div>
+      <div class="empty" id="cartEmpty">Seu carrinho está vazio. Adicione itens do catálogo acima. 🐟</div>
+      <div id="cartFoot" hidden>
+        <p class="price">Total: a confirmar pela loja<small>Os preços do dia e a disponibilidade são confirmados no WhatsApp antes do fechamento.</small></p>
+        <button class="linkbtn" id="clearCart" type="button">Esvaziar carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-checkout">
+    <h2 id="titulo-checkout">Seus dados</h2>
+    <p class="lead">Preencha para enviar o pedido completo pelo WhatsApp. Seus dados ficam salvos neste aparelho para o próximo pedido.</p>
+    <form class="panel" id="checkout" novalidate>
+      <div class="field" id="f-nome">
+        <label for="nome">Nome completo *</label>
+        <input id="nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva">
+        <p class="err">Informe seu nome.</p>
+      </div>
+      <div class="field" id="f-whats">
+        <label for="whats">Seu WhatsApp (com DDD) *</label>
+        <input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999">
+        <p class="err">Informe um WhatsApp válido com DDD (10 ou 11 dígitos).</p>
+      </div>
+
+      <div class="field">
+        <label>Como quer receber? *</label>
+        <div class="seg" role="radiogroup" aria-label="Entrega ou retirada">
+          <label><input type="radio" name="modo" value="Entrega" checked><span>🛵 Entrega</span></label>
+          <label><input type="radio" name="modo" value="Retirada na loja"><span>🏪 Retirada</span></label>
+        </div>
+      </div>
+
+      <div id="enderecoBox">
+        <div class="field" id="f-endereco">
+          <label for="endereco">Endereço de entrega *</label>
+          <input id="endereco" type="text" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
+          <p class="err">Informe o endereço de entrega.</p>
+        </div>
+        <div class="field" id="f-referencia">
+          <label for="referencia">Ponto de referência *</label>
+          <input id="referencia" type="text" placeholder="Ex.: perto do mercado, casa azul, portão preto">
+          <p class="err">Informe um ponto de referência para facilitar a entrega.</p>
+        </div>
+      </div>
+      <div class="storeaddr" id="retiradaBox" hidden>🏪 <b>Retirada na loja:</b> R. Des. Maurílio Coimbra, 573 — Canasvieiras, Florianópolis/SC<br><small>Combine o horário de retirada no WhatsApp após enviar o pedido.</small></div>
+
+      <div class="field" id="f-pagamento">
+        <label for="pagamento">Forma de pagamento *</label>
+        <select id="pagamento">
+          <option value="">Selecione…</option>
+          <option>Pix</option>
+          <option>Cartão na entrega/retirada</option>
+          <option>Dinheiro</option>
+          <option>A combinar com a loja</option>
+        </select>
+        <p class="err">Selecione a forma de pagamento.</p>
+      </div>
+      <div class="field" id="trocoBox" hidden>
+        <label for="troco">Precisa de troco para quanto? (opcional)</label>
+        <input id="troco" type="text" inputmode="decimal" placeholder="Ex.: troco para 100">
+      </div>
+      <div class="field">
+        <label for="obsGeral">Observações gerais (opcional)</label>
+        <textarea id="obsGeral" rows="2" placeholder="Ex.: entregar depois das 18h, ligar ao chegar…"></textarea>
+      </div>
+
+      <button class="cta" type="submit">Enviar pedido pelo WhatsApp ✓</button>
+      <p class="note">Ao enviar, o pedido completo abre no WhatsApp da loja. A loja confirma disponibilidade, valor total e prazo antes de fechar.</p>
+      <button class="linkbtn" id="clearData" type="button">Apagar meus dados salvos neste aparelho</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p><b>Direto do Mar</b> • R. Des. Maurílio Coimbra, 573 — Canasvieiras, Florianópolis/SC • (48) 99934-3505</p>
+  <p>Prévia local para aprovação — página ainda não publicada. Catálogo e preços finais a confirmar com a loja.</p>
+</footer>
+
+<button class="floatcart" id="floatCart" type="button">Ver carrinho e finalizar (<span id="floatCount">0</span>) →</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var LOJA = { nome: "Direto do Mar", wa: "5548999343505", slug: "direto-do-mar" };
+var PRODUTOS = [{"id": "p1", "name": "Linguado", "cat": "Peixes", "icon": "🐟", "desc": "Peixe listado no catálogo público da loja. Indique o peso e, na observação, o corte desejado.", "options": ["500 g", "1 kg", "1,5 kg", "2 kg", "Outro peso (combinar)"], "unitLabel": "Peso"}, {"id": "p2", "name": "Atum", "cat": "Peixes", "icon": "🐠", "desc": "Peixe listado no catálogo público da loja. Indique o peso e, na observação, o corte desejado.", "options": ["500 g", "1 kg", "1,5 kg", "2 kg", "Outro peso (combinar)"], "unitLabel": "Peso"}, {"id": "p3", "name": "Camarão", "cat": "Frutos do mar", "icon": "🦐", "desc": "Camarão listado no catálogo público da loja. Na observação, diga se quer com ou sem casca.", "options": ["500 g", "1 kg", "1,5 kg", "2 kg", "Outro peso (combinar)"], "unitLabel": "Peso"}, {"id": "p4", "name": "Ostra", "cat": "Frutos do mar", "icon": "🦪", "desc": "Ostra listada no catálogo público da loja. Escolha a quantidade em unidades.", "options": ["6 unidades", "12 unidades (dúzia)", "24 unidades", "Outra quantidade (combinar)"], "unitLabel": "Quantidade"}, {"id": "p5", "name": "Espetinho de camarão grelhado", "cat": "Prontos", "icon": "🍢", "desc": "Espetinho de camarão grelhado listado no catálogo público da loja.", "options": ["1 espetinho", "2 espetinhos", "4 espetinhos", "Outra quantidade (combinar)"], "unitLabel": "Quantidade"}];
+var LS_CART = LOJA.slug + "-carrinho-v1", LS_CLIENTE = LOJA.slug + "-cliente-v1";
+
+var cart = [], cardState = {}, activeCat = "Todas", query = "";
+PRODUTOS.forEach(function(p){ cardState[p.id] = { option: p.options[0], qty: 1, obs: "" }; });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function load(k,fallback){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):fallback; }catch(e){ return fallback; } }
+
+/* ---------- catálogo ---------- */
+function categorias(){
+  var cats=["Todas"];
+  PRODUTOS.forEach(function(p){ if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
+  return cats;
+}
+function renderCats(){
+  $("cats").innerHTML = categorias().map(function(c){
+    return '<button type="button" class="catbtn" data-cat="'+esc(c)+'" aria-pressed="'+(c===activeCat)+'">'+esc(c)+'</button>';
+  }).join("");
+}
+function visibleProducts(){
+  return PRODUTOS.filter(function(p){
+    if(activeCat!=="Todas" && p.cat!==activeCat) return false;
+    if(query && norm(p.name+" "+p.cat+" "+p.desc).indexOf(norm(query))<0) return false;
+    return true;
+  });
+}
+function renderGrid(){
+  var list = visibleProducts();
+  $("noResults").hidden = list.length>0;
+  $("grid").innerHTML = list.map(function(p){
+    var st = cardState[p.id];
+    var opts = p.options.map(function(o){
+      return '<option'+(o===st.option?" selected":"")+'>'+esc(o)+'</option>';
+    }).join("");
+    return '<article class="card" data-id="'+p.id+'">'
+      + '<div class="head"><div class="icon" aria-hidden="true">'+p.icon+'</div><div><h3>'+esc(p.name)+'</h3>'
+      + '<span class="badge">'+esc(p.cat)+'</span></div></div>'
+      + '<p class="desc">'+esc(p.desc)+'</p>'
+      + '<p class="price">Preço a confirmar<small>Valor do dia confirmado pela loja no WhatsApp</small></p>'
+      + '<div class="row"><div><label for="opt-'+p.id+'">'+esc(p.unitLabel)+'</label>'
+      + '<select id="opt-'+p.id+'" data-role="option">'+opts+'</select></div>'
+      + '<div><label>Quantidade</label><div class="stepper">'
+      + '<button type="button" data-role="minus" aria-label="Diminuir quantidade de '+esc(p.name)+'">−</button>'
+      + '<output data-role="qty">'+st.qty+'</output>'
+      + '<button type="button" data-role="plus" aria-label="Aumentar quantidade de '+esc(p.name)+'">+</button>'
+      + '</div></div></div>'
+      + '<div><label for="obs-'+p.id+'">Observação (opcional)</label>'
+      + '<input type="text" id="obs-'+p.id+'" data-role="obs" placeholder="Ex.: limpo, sem casca, em posta…" value="'+esc(st.obs)+'"></div>'
+      + '<button type="button" class="addbtn" data-role="add">Adicionar ao carrinho</button>'
+      + '</article>';
+  }).join("");
+}
+
+/* ---------- carrinho ---------- */
+function cartCount(){ return cart.reduce(function(a,i){return a+i.qty;},0); }
+function saveCart(){ store(LS_CART, cart); }
+function renderCart(){
+  var n = cartCount();
+  $("cartCount").textContent = n; $("floatCount").textContent = n;
+  $("floatCart").classList.toggle("show", n>0);
+  $("cartEmpty").hidden = cart.length>0;
+  $("cartFoot").hidden = cart.length===0;
+  $("cartList").innerHTML = cart.map(function(i,idx){
+    return '<div class="cartitem"><div class="info"><b>'+esc(i.name)+'</b>'
+      + '<small>'+esc(i.option)+(i.obs?' • Obs.: '+esc(i.obs):'')+'</small>'
+      + '<button type="button" class="remove" data-remove="'+idx+'">Remover</button></div>'
+      + '<div class="mini"><button type="button" data-dec="'+idx+'" aria-label="Diminuir">−</button>'
+      + '<b>'+i.qty+'</b><button type="button" data-inc="'+idx+'" aria-label="Aumentar">+</button></div></div>';
+  }).join("");
+}
+function addToCart(p){
+  var st = cardState[p.id];
+  var found = null;
+  cart.forEach(function(i){ if(i.id===p.id && i.option===st.option && i.obs===st.obs.trim()) found=i; });
+  if(found) found.qty = Math.min(99, found.qty + st.qty);
+  else cart.push({ id:p.id, name:p.name, option:st.option, qty:st.qty, obs:st.obs.trim() });
+  saveCart(); renderCart();
+  toast("✓ "+p.name+" ("+st.option+") adicionado ao carrinho");
+}
+
+/* ---------- checkout ---------- */
+function modo(){ var r=document.querySelector('input[name="modo"]:checked'); return r?r.value:"Entrega"; }
+function syncModo(){
+  var entrega = modo()==="Entrega";
+  $("enderecoBox").hidden = !entrega;
+  $("retiradaBox").hidden = entrega;
+}
+function syncPagamento(){ $("trocoBox").hidden = $("pagamento").value!=="Dinheiro"; }
+function digits(s){ return String(s).replace(/\D/g,""); }
+function validWhats(s){
+  var d = digits(s);
+  if(d.length===12||d.length===13){ if(d.indexOf("55")===0) d=d.slice(2); }
+  return d.length===10||d.length===11;
+}
+function maskWhats(el){
+  var d = digits(el.value);
+  if(d.length>11 && d.indexOf("55")===0) d=d.slice(2);
+  d = d.slice(0,11);
+  var out = d;
+  if(d.length>2) out = "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length>7) out = "("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(d.length-4);
+  el.value = out;
+}
+function setInvalid(fieldId, bad){
+  var f=$(fieldId); f.classList.toggle("invalid", !!bad); return !bad;
+}
+function saveCliente(){
+  store(LS_CLIENTE, {
+    nome:$("nome").value, whats:$("whats").value, modo:modo(),
+    endereco:$("endereco").value, referencia:$("referencia").value,
+    pagamento:$("pagamento").value
+  });
+}
+function restore(){
+  cart = load(LS_CART, []);
+  if(!Array.isArray(cart)) cart=[];
+  cart = cart.filter(function(i){ return i && i.name && i.option && i.qty>0; });
+  var c = load(LS_CLIENTE, null);
+  if(c){
+    $("nome").value=c.nome||""; $("whats").value=c.whats||"";
+    $("endereco").value=c.endereco||""; $("referencia").value=c.referencia||"";
+    if(c.pagamento) $("pagamento").value=c.pagamento;
+    if(c.modo){ var r=document.querySelector('input[name="modo"][value="'+c.modo+'"]'); if(r) r.checked=true; }
+  }
+  syncModo(); syncPagamento(); renderCart();
+}
+function validate(){
+  var ok = true, first = null;
+  function check(fieldId, bad, focusId){
+    if(!setInvalid(fieldId,bad)){ ok=false; if(!first) first=$(focusId); }
+  }
+  check("f-nome", $("nome").value.trim().length<3, "nome");
+  check("f-whats", !validWhats($("whats").value), "whats");
+  if(modo()==="Entrega"){
+    check("f-endereco", $("endereco").value.trim().length<8, "endereco");
+    check("f-referencia", $("referencia").value.trim().length<3, "referencia");
+  } else { setInvalid("f-endereco",false); setInvalid("f-referencia",false); }
+  check("f-pagamento", !$("pagamento").value, "pagamento");
+  if(cart.length===0){ toast("Seu carrinho está vazio — adicione um item do catálogo."); $("titulo-catalogo").scrollIntoView({behavior:"smooth"}); return false; }
+  if(!ok){ toast("Confira os campos destacados."); if(first) first.focus(); return false; }
+  return true;
+}
+function buildMessage(){
+  var lines = ["Olá, "+LOJA.nome+"! Quero fazer um pedido pelo site:", ""];
+  cart.forEach(function(i){
+    lines.push("• "+i.qty+"x "+i.name+" — "+i.option+(i.obs?" (obs.: "+i.obs+")":""));
+  });
+  lines.push("", "Nome: "+$("nome").value.trim());
+  lines.push("Meu WhatsApp: "+$("whats").value.trim());
+  lines.push("Recebimento: "+modo());
+  if(modo()==="Entrega"){
+    lines.push("Endereço: "+$("endereco").value.trim());
+    lines.push("Referência: "+$("referencia").value.trim());
+  }
+  var pag = $("pagamento").value;
+  if(pag==="Dinheiro" && $("troco").value.trim()) pag += " (troco: "+$("troco").value.trim()+")";
+  lines.push("Pagamento: "+pag);
+  if($("obsGeral").value.trim()) lines.push("Observações: "+$("obsGeral").value.trim());
+  lines.push("", "Aguardo a confirmação de disponibilidade, valor total e prazo. Obrigado(a)!");
+  return lines.join("\n");
+}
+
+/* ---------- eventos ---------- */
+$("search").addEventListener("input", function(e){ query=e.target.value.trim(); renderGrid(); });
+$("cats").addEventListener("click", function(e){
+  var b=e.target.closest("[data-cat]"); if(!b) return;
+  activeCat=b.getAttribute("data-cat"); renderCats(); renderGrid();
+});
+$("grid").addEventListener("click", function(e){
+  var card=e.target.closest(".card"); if(!card) return;
+  var p=null; PRODUTOS.forEach(function(x){ if(x.id===card.getAttribute("data-id")) p=x; });
+  if(!p) return;
+  var st=cardState[p.id], role=e.target.getAttribute("data-role");
+  if(role==="plus") st.qty=Math.min(99,st.qty+1);
+  else if(role==="minus") st.qty=Math.max(1,st.qty-1);
+  else if(role==="add"){ addToCart(p); return; }
+  else return;
+  card.querySelector('[data-role="qty"]').textContent=st.qty;
+});
+$("grid").addEventListener("change", function(e){
+  var card=e.target.closest(".card"); if(!card) return;
+  if(e.target.getAttribute("data-role")==="option") cardState[card.getAttribute("data-id")].option=e.target.value;
+});
+$("grid").addEventListener("input", function(e){
+  var card=e.target.closest(".card"); if(!card) return;
+  if(e.target.getAttribute("data-role")==="obs") cardState[card.getAttribute("data-id")].obs=e.target.value;
+});
+$("cartList").addEventListener("click", function(e){
+  var t=e.target;
+  if(t.hasAttribute("data-remove")) cart.splice(+t.getAttribute("data-remove"),1);
+  else if(t.hasAttribute("data-inc")){ var i=cart[+t.getAttribute("data-inc")]; i.qty=Math.min(99,i.qty+1); }
+  else if(t.hasAttribute("data-dec")){ var j=+t.getAttribute("data-dec"); cart[j].qty--; if(cart[j].qty<1) cart.splice(j,1); }
+  else return;
+  saveCart(); renderCart();
+});
+$("clearCart").addEventListener("click", function(){ cart=[]; saveCart(); renderCart(); toast("Carrinho esvaziado."); });
+function goCart(){ $("carrinho").scrollIntoView({behavior:"smooth"}); }
+$("topCart").addEventListener("click", goCart);
+$("floatCart").addEventListener("click", goCart);
+document.querySelectorAll('input[name="modo"]').forEach(function(r){
+  r.addEventListener("change", function(){ syncModo(); saveCliente(); });
+});
+$("pagamento").addEventListener("change", function(){ syncPagamento(); saveCliente(); });
+["nome","endereco","referencia"].forEach(function(id){
+  $(id).addEventListener("input", saveCliente);
+  $(id).addEventListener("blur", function(){ setInvalid("f-"+id,false); });
+});
+$("whats").addEventListener("input", function(e){ maskWhats(e.target); saveCliente(); });
+$("clearData").addEventListener("click", function(){
+  try{ localStorage.removeItem(LS_CLIENTE); }catch(e){}
+  ["nome","whats","endereco","referencia","troco","obsGeral"].forEach(function(id){ $(id).value=""; });
+  $("pagamento").value=""; syncPagamento();
+  toast("Dados salvos apagados deste aparelho.");
+});
+$("checkout").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!validate()) return;
+  saveCliente();
+  var url = "https://wa.me/"+LOJA.wa+"?text="+encodeURIComponent(buildMessage());
+  window.open(url, "_blank");
+  toast("Abrindo o WhatsApp da loja com seu pedido…");
+});
+
+renderCats(); renderGrid(); restore();
+</script>
+</body>
+</html>
