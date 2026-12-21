@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantinho Pet — Pedidos pelo WhatsApp (amostra)</title>
+<meta name="description" content="Cantinho Pet, Palhoça. Monte seu pedido e envie pelo WhatsApp.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf9;color:#1c1917;padding-bottom:96px}
+header{background:#065f46;color:#fff;padding:28px 18px 22px}
+.wrap{max-width:720px;margin:auto;padding:0 16px}
+.amostra{display:inline-block;background:#facc15;color:#422006;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+h1{margin:10px 0 4px;font-size:28px;line-height:1.1}.sub{opacity:.92;margin:0;font-size:15px}
+h2{font-size:20px;margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:17px}.card p{margin:0;color:#57534e;font-size:14px;flex:1}
+.preco{font-size:13px;font-weight:700;color:#065f46}
+.qtd{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qtd button{width:40px;height:40px;border-radius:10px;border:2px solid #e7e5e4;background:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.qtd b{min-width:24px;text-align:center;font-size:16px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #d6d3d1;border-radius:12px;font-size:16px;font-family:inherit;background:#fff}
+.enviar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e7e5e4;padding:12px 16px}
+.enviar button{width:100%;max-width:720px;margin:auto;display:block;background:#16a34a;color:#fff;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:800;cursor:pointer}
+.nota{color:#78716c;font-size:13px;margin:14px 0 0}
+</style></head><body>
+<header><div class="wrap">
+<span class="amostra">AMOSTRA — site de demonstração</span>
+<h1>Cantinho Pet</h1>
+<p class="sub">Palhoça · @cantinho_pet</p>
+<p class="sub">Monte seu pedido aqui e ele cai formatado no WhatsApp da loja.</p>
+</div></header>
+<main class="wrap">
+<h2>Catálogo</h2>
+<div class="grid" id="grid"></div>
+<h2>Seus dados</h2>
+<label>Nome<input id="nome" type="text" autocomplete="name" placeholder="Seu nome"></label>
+<label>Endereço / retirada<textarea id="endereco" rows="2" placeholder="Endereço de entrega ou 'retirada na loja'"></textarea></label>
+<label>Pagamento<select id="pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option><option>A combinar</option></select></label>
+<label>Observações<textarea id="obs" rows="2" placeholder="Tamanho, cor, horário, modelo do aparelho..."></textarea></label>
+<p class="nota">Amostra feita pela Melo Staff para Cantinho Pet. Produtos, preços, fotos e entrega são ajustados com a loja antes de fechar. Preços não exibidos: a confirmar com a loja.</p>
+</main>
+<div class="enviar"><button id="btn">Enviar pedido pelo WhatsApp</button></div>
+<script>
+const ITENS=[["Rações", "Marcas e tamanhos a confirmar com a loja"], ["Petiscos", "Opções a confirmar"], ["Banho e tosa", "Agendamento — pacotes a confirmar"], ["Acessórios", "Coleiras, brinquedos e mais — a confirmar"], ["Areia e higiene", "Opções a confirmar"], ["Medicamentos", "Disponibilidade a confirmar"]];
+const qtd=ITENS.map(()=>0);
+const grid=document.getElementById('grid');
+ITENS.forEach((it,i)=>{
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML='<h3></h3><p></p><span class="preco">Preço a confirmar com a loja</span>'+
+    '<div class="qtd"><button aria-label="diminuir">−</button><b>0</b><button aria-label="aumentar">+</button></div>';
+  d.querySelector('h3').textContent=it[0];d.querySelector('p').textContent=it[1];
+  const b=d.querySelector('b'),btns=d.querySelectorAll('button');
+  btns[0].onclick=()=>{qtd[i]=Math.max(0,qtd[i]-1);b.textContent=qtd[i];};
+  btns[1].onclick=()=>{qtd[i]++;b.textContent=qtd[i];};
+  grid.appendChild(d);
+});
+document.getElementById('btn').onclick=()=>{
+  const linhas=ITENS.map((it,i)=>qtd[i]?qtd[i]+'x '+it[0]:null).filter(Boolean);
+  const nome=document.getElementById('nome').value.trim();
+  if(!linhas.length){alert('Escolha pelo menos um item do catálogo.');return;}
+  if(!nome){alert('Preencha seu nome.');return;}
+  const msg='Olá, Cantinho Pet! Quero fazer um pedido:\n\n'+linhas.join('\n')+
+    '\n\nNome: '+nome+
+    '\nEntrega/retirada: '+(document.getElementById('endereco').value.trim()||'a combinar')+
+    '\nPagamento: '+document.getElementById('pagamento').value+
+    (document.getElementById('obs').value.trim()?'\nObs: '+document.getElementById('obs').value.trim():'');
+  window.open('https://wa.me/5548984619510?text='+encodeURIComponent(msg),'_blank');
+};
+</script></body></html>
